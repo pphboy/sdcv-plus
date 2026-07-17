@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sdcv-plus"
+version = "0.1.0"
+description = "An AI-assisted sdcv wrapper with a spaced-repetition TUI"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+  "fsrs>=6.3,<7",
+  "markdown-it-py>=4,<5",
+  "openai>=2,<3",
+  "python-dotenv>=1,<2",
+  "rich>=14,<16",
+  "textual>=8,<9",
+]
+
+[project.scripts]
+sdcv-plus = "sdcv_plus.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8,<10",
+  "pytest-asyncio>=0.25,<2",
+  "pytest-cov>=6,<8",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sdcv_plus"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["sdcv_plus"]
+branch = true
